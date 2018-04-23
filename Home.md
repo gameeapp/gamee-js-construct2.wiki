@@ -4,6 +4,17 @@ Addon wraps gamee-js framework v2.0.4 and offers some of framework functions in 
 
 Watch [video tutorial for Construct 3](https://github.com/gameeapp/gamee-js-construct3/wiki#gamee-connector-addon-for-construct-3) where the procedure is identical to what you have to do in Construct 2. 
 
+## Updates
+
+### 2.1
+
+* [Read more about Request social method](https://github.com/gameeapp/gamee-js-construct2/wiki/Update-in-2.1,-Request-Social)
+
+### 2.0 
+
+* In video tutorial we didn't put instance of plugin into layout (old version). 
+* Final result from tutorial was updated so it contains latest version of the plugin and includes some other updates (sound usage). 
+
 ## Connector functions and startup
 
 Addon is using Construct [ACE](https://www.construct.net/cz/make-games/manuals/addon-sdk/guide/defining-aces) (Actions, Conditions, Expressions). Once addon is in your project, it automaticaly tries to do handshake with GAMEE platform. If you are running it outside of GAMEE platform, it does nothing. 
