@@ -27,14 +27,18 @@ There is a list of all ACEs. For more information how to use plugin or how to ma
 |Pause & Resume|Yes|When on pause or on resume event occurs player hits the pause button and you are supposed to pause or resume the game.|
 |Mute & Unmute|Yes|When on mute or on unmute event occurs player selected this from GAMEE options and you are supposed to mute or resume sound in the game.|
 |Receive saved data| |When this condition occurs it just notifies expression `Save state` contains data.|
+|Receive social data| |When this condition occurs it notifies expressions `Social data` and `Social data friends count` contains new data.|
 
 |Action|Mandatory|Description|
 |------|---------|-----------|
 |Update score|Yes|Call this action anytime during gameplay only after `Start` condition occured and you didn't call `Game over` action yet. Passed value will increase the score visualy to player.|
 |Game over|Yes|Calling this will immediately result in overlay with replay button. Should use after game is over|
 |Save state| |Use this anytime during gameplay to save some data as string. Last saved data will be available as `Save state` expression when player leaves platform and get back. If you need more complicated structure, use `JSON.stringify` or RegExp|
+|Request social| |Can be used anytime during gameplay and also mutliple times. Will return data about up to five friends of currently playing player and only friends that has higher score than current player. Updating score during gameplay has impact on results of calling this method, means if player during gameplay beats his friends, new friends are returned (if possible). After calling this, you must check condition `Receive social data`. Then data are available.|
 
 |Expression|Mandatory|Description|
 |----------|---------|-----------|
 |Save state| |Contains data previously saved. Data are available after on `Receive saved data` condition occurs.|
-
+|Inital sound|Yes|Is available instantly. Has value 0\|1 [int] meaning sound should be off\|on.|
+|Social data| |Has two input params, `At` and `Friend Property`. `At` [int] accepting values 0-4, and is friend we are asking about. `Friend Property` [string] can be one of `"name"`, `"highScore"` or `"avatar"`. Result of this expression string, in case of avatar base64 or valid URL with image. This is available after on `Receive social data` condition occurs.|
+|Social data friends count| |Is amount of friends returned. Is int between 0-5. In case it is 0, there are no friends and you can't use expression `Social data`. This is available after on `Receive social data` condition occurs.|
